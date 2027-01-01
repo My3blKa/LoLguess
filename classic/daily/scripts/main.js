@@ -6,7 +6,7 @@ import I18N from '../../../scripts/I18N.js'
 
 document.addEventListener("DOMContentLoaded", async () => {
     await new Loader("../../").bindEvents();
-    let translator = new I18N("../../../");
+    let translator = new I18N("../../");
     await translator.bindEvents();
     await new Guess().bindEvents();
     new Header(translator);
