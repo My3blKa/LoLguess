@@ -5,7 +5,7 @@ import Timer from './Timer.js';
 import I18N from '../../../scripts/I18N.js'
 
 document.addEventListener("DOMContentLoaded", async () => {
-    await new Loader("../../").bindEvents();
+    await new Loader("../../").bindEvents(['header', 'footer', 'settingModal', 'guess', 'modes', 'answersClassic', 'hintsClassic']);
     let translator = new I18N("../../");
     await translator.bindEvents();
     await new Guess().bindEvents();
