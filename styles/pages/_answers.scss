@@ -8,8 +8,8 @@
         align-items: center;
         overflow-x: auto;
         padding-bottom: rem(10);
-        padding-inline: 0;
-        margin-inline: rem(15);
+        padding-inline: rem(15);
+        margin-inline: auto;
 
         @include mobile {
             align-items: start;

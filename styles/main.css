@@ -975,8 +975,8 @@ dialog:not([open]) {
   align-items: center;
   overflow-x: auto;
   padding-bottom: 0.625rem;
-  padding-inline: 0;
-  margin-inline: 0.9375rem;
+  padding-inline: 0.9375rem;
+  margin-inline: auto;
 }
 @media (width <= 47.99875rem) {
   .answers .container {

@@ -1,67 +1,71 @@
 {
-    "game-mods": {
-        "title": "Choose the type of game",
-        "item": {
-            "title": {
-                "classic": "Classic",
-                "quote": "Quote (в разработке)",
-                "spell": "Ability (В разработке)",
-                "splash": "Splash art (В разработке)"
-            },
-            "description": {
-                "classic": "The classic and well‑known game mode in LOL where you guess the champion based on their main characteristics.",
-                "quote": "In this mode, you’ll have to guess the League of Legends champion based on just one of their quotes.",
-                "spell": "The mode where you guess the champion based on just one of their skills.",
-                "splash": "Guess the League of Legends champion using a fragment of splash art."
-            }
-        },
-        "type-btn": {
-            "daily": "Daily",
-            "endless": "Endless"
-        }
+  "game-mods": {
+    "title": "Choose the type of game",
+    "item": {
+      "title": {
+        "classic": "Classic",
+        "quote": "Quote (в разработке)",
+        "spell": "Ability (В разработке)",
+        "splash": "Splash art (В разработке)"
+      },
+      "description": {
+        "classic": "The classic and well‑known game mode in LOL where you guess the champion based on their main characteristics.",
+        "quote": "In this mode, you’ll have to guess the League of Legends champion based on just one of their quotes.",
+        "spell": "The mode where you guess the champion based on just one of their skills.",
+        "splash": "Guess the League of Legends champion using a fragment of splash art."
+      }
     },
-    "setting-modal": {
-        "colorblind": {
-            "title": "Colorblind mode"
-        },
-        "theme": {
-            "title": "Website theme",
-            "item": {
-                "purple": "Purple"
-            }
-        }
-    },
-    "modes": {
-        "item-btn": {
-            "daily": "Daily",
-            "endless": "Endless"
-        }
-    },
-    "hints": {
-        "title": "Guess daily champion in League of Legends",
-        "btn-tooltip": {
-            "quote": "Hint with a quote",
-            "spell": "Hint with a spell",
-            "splash": "Hint with a splash"
-        }
-    },
-    "guess": {
-        "input-placeholder": "Input champion name"
-    },
-    "answers": {
-        "champion": "Champion",
-        "gender": "Gender",
-        "positions": "Position(s)",
-        "species": "Species",
-        "resource": "Resource",
-        "range-type": "Range type",
-        "region": "Region(s)",
-        "release-year": "Release year"
-    },
-    "finish": {
-        "title": "GG",
-        "champ-text": "You guessed",
-        "next-champ": "Next champion in",
-        "utc": "Time zone: UTC+0"
+    "type-btn": {
+      "daily": "Daily",
+      "endless": "Endless"
     }
+  },
+  "setting-modal": {
+    "colorblind": {
+      "title": "Colorblind mode"
+    },
+    "theme": {
+      "title": "Website theme",
+      "item": {
+        "purple": "Purple"
+      }
+    }
+  },
+  "modes": {
+    "item-btn": {
+      "daily": "Daily",
+      "endless": "Endless"
+    }
+  },
+  "hints": {
+    "title": {
+      "daily": "Guess today's League of Legends champion",
+      "endless": "Endless classic mode — practice as much as you like"
+    },
+    "btn-tooltip": {
+      "quote": "Hint with a quote",
+      "spell": "Hint with a spell",
+      "splash": "Hint with a splash"
+    }
+  },
+  "guess": {
+    "input-placeholder": "Input champion name"
+  },
+  "answers": {
+    "champion": "Champion",
+    "gender": "Gender",
+    "positions": "Position(s)",
+    "species": "Species",
+    "resource": "Resource",
+    "range-type": "Range type",
+    "region": "Region(s)",
+    "release-year": "Release year"
+  },
+  "finish": {
+    "title": "GG",
+    "champ-text": "You guessed",
+    "next-champ": "Next champion in",
+    "utc": "Time zone: UTC+0",
+    "button": "Next try?"
+  }
 }
