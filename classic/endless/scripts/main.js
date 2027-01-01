@@ -1,10 +1,13 @@
 import Loader from '../../../scripts/Loader.js';
-import Header from './Header.js';
+import Header from '../../../scripts/Header.js';
 import Guess from './Guess.js';
+import I18N from '../../../scripts/I18N.js'
 
 document.addEventListener("DOMContentLoaded", async () => {
     await new Loader("../../").bindEvents();
+    let translator = new I18N("../../../");
+    await translator.bindEvents();
     await new Guess().bindEvents();
-    new Header();
+    new Header(translator);
 })
 
