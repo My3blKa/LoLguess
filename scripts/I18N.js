@@ -18,7 +18,11 @@ class I18N {
 
     this.dictionares = {};
 
-    // this.listeners = [];
+    this.listeners = [];
+  }
+
+  t = (key) => {
+    return this.getTextAttribute(this.dictionares[this.currentLang], key)
   }
 
   getTextAttribute = (dict, key) => {
@@ -56,7 +60,7 @@ class I18N {
       this.renderLanguage(
         this.dictionares[this.currentLang],
         dataElementsArrayPlaceholders,
-        true
+        true,
       );
     } else {
       console.error("Error: language value in localStorage is broken.");
@@ -68,8 +72,7 @@ class I18N {
       if (isPlaceholder) {
         const dataValue = el.getAttribute("data-i18n-placeholder");
         el.placeholder = this.getTextAttribute(dictionary, dataValue);
-      }
-      else {
+      } else {
         const dataValue = el.getAttribute("data-i18n");
         el.textContent = this.getTextAttribute(dictionary, dataValue);
       }
@@ -82,6 +85,7 @@ class I18N {
       localStorage.setItem("language", langCode);
       this.translatePage();
       this.translatePagePlaceholder();
+      this.broadcast()
     } else {
       console.error("ERROR: Invalid language code");
     }
@@ -99,12 +103,12 @@ class I18N {
     this.translatePagePlaceholder();
   }
 
-  // subscribe(fn) {
-  //     this.listeners.push(fn)
-  // }
-  // broadcast(news) {
-  //     this.listeners.forEach(fn => fn(news))
-  // }
+  subscribe(fn) {
+    this.listeners.push(fn);
+  }
+  broadcast(news) {
+    this.listeners.forEach((fn) => fn(news));
+  }
 }
 
 export default I18N;

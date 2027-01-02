@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await new Loader("../../").bindEvents(['header', 'footer', 'settingModal', 'guess', 'modes', 'answersClassic', 'hintsClassic']);
     let translator = new I18N("../../");
     await translator.bindEvents();
-    await new Guess().bindEvents();
+    await new Guess(translator).bindEvents();
     new Header(translator);
     new Timer();
 })

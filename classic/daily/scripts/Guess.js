@@ -17,7 +17,7 @@ class Guess {
         isFocused: "is-focused",
         isHided: "is-hidden"
     }
-    constructor() {
+    constructor(translator) {
         this.guessInputElement = document.querySelector(this.selectors.guessInput);
         this.guessDropdownElement = document.querySelector(this.selectors.guessDropdown);
         this.answersTbodyElement = document.querySelector(this.selectors.answersTbodyItem);
@@ -28,7 +28,7 @@ class Guess {
         this.finishAttemptsElement = document.querySelector(this.selectors.finishAttemptsItem);
 
         this.storage = new LocalStorage();
-        this.hints = new Hints();
+        this.hints = new Hints(translator);
 
         // Основные переменные для всей страницы (индекс для перемещение фокусированного героя стрелками и подгрузка сохраненных ответов за сегодня чемпионов)
         this.savedAnswers = JSON.parse(localStorage.getItem('classicDailyGuessedChamps')) || [];
@@ -141,7 +141,10 @@ class Guess {
     // Обертка повторяющихся строк кода для selectChampKeydown и selectChampClick
     selectChamp = (champID) => {
         if (JSON.parse(localStorage.getItem("ifClassicDailyGuessed"))) return
-        this.checkGuess(champID);
+        const { results, isWin } = this.compareFields(champID)
+        this.renderRow(champID, results)
+        this.renderWinWindow(isWin);
+        this.answersTheadElement.classList.remove(this.stateClasses.isHided)
         this.championsNamesArray = this.championsNamesArray.filter(champ => { return champ.id != champID })
         this.guessInputElement.value = '';
         this.inputLetter();
@@ -163,8 +166,7 @@ class Guess {
         this.guessDropdownListElement = document.querySelectorAll(this.selectors.guessDropdownItem);
         this.selectChamp(champ.dataset.championId);
     }
-    // Основная логика проверки правильного ответа и его частичная отрисовка в HTML
-    checkGuess = (champId, isSaved = false) => {
+    compareFields = (champId) => {
         this.championSelected = this.championsData.find(c => c.championId === champId);
         const results = this.championFieldsCheck.map(field => {
             const selectedValue = this.championSelected[field.key];
@@ -190,30 +192,25 @@ class Guess {
                 else return { result: 'correct', value: selectedYear };
             }
         })
+        const isWin = results.every(r => r.result === 'correct')
+        return { results, isWin }
+    }
+    renderRow = (champID, results, isSaved = false) => {
         let tr = document.createElement('tr');
         const iconTd = `<td class="answers__tbody-td">
-                                <img src="https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${this.championSelected.championId}.png" alt=""
+                                <img src="https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${champID}.png" alt=""
                                     class="answers__tbody-td-img" width="64" height="64">
                             </td>`
         tr.classList.add('answers__tbody-tr');
         tr.innerHTML = iconTd;
         this.answersTbodyElement.insertAdjacentElement('afterbegin', tr);
-        if (isSaved) {
-            results.forEach((td, index) => {
-                tr.insertAdjacentHTML('beforeend', `<td class="answers__tbody-td answers__tbody-td-${td.result} no-animation">${td.value}</td>`);
-            });
-        }
-        else {
-            results.forEach((td, index) => {
-                setTimeout(() => {
-                    tr.insertAdjacentHTML('beforeend', `<td class="answers__tbody-td answers__tbody-td-${td.result}">${td.value}</td>`);
-                }, index * 700);
-            });
-            this.renderWinWindow((this.championSelected === this.targetChampion))
-        }
-
-        this.answersTheadElement.classList.remove(this.stateClasses.isHided)
+        results.forEach((td, index) => {
+            const cell = `<td class="answers__tbody-td answers__tbody-td-${td.result}${isSaved ? ' no-animation' : ''}">${td.value}</td>`
+            if (isSaved) tr.insertAdjacentHTML('beforeend', cell)
+                else setTimeout(() => tr.insertAdjacentHTML('beforeend', cell), index * 700)
+        })
     }
+    
     // Сохраняем ответ игрока в LocalStorage
     saveLocalStorage = (champId) => {
         this.savedAnswers.push(champId);
@@ -225,9 +222,11 @@ class Guess {
     }
     // Рендерим сохраненных ранее в LocalStorage чемпионов (если они есть)
     renderSavedChamps = (ids) => {
-        for (let i = 0; i < ids.length; i++) {
-            this.checkGuess(ids[i], true);
-        }
+        ids.forEach(id => {
+            const { results } = this.compareFields(id)
+            this.renderRow(id, results, true)
+            this.answersTheadElement.classList.remove(this.stateClasses.isHided)
+        })
         this.renderWinWindow(JSON.parse(localStorage.getItem("ifClassicDailyGuessed")), true)
     }
     // Рендерим окно победы (если выиграли прямо сейчас, то оно выйдет через 0.7 * 7, если режим уже выигран, то окно выйдет за миллисекунду)
@@ -237,6 +236,7 @@ class Guess {
             this.finishChampNameElement.innerHTML = this.targetChampion.championName
             this.finishChampElement.insertAdjacentHTML('afterbegin', `<img src="https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${this.targetChampion.championId}.png"
                             alt="Guessed champion" class="finish__champ-img"></img>`)
+
             if (isFast) {
                 setTimeout(() => {
                     this.showFinishScreen()
@@ -249,7 +249,6 @@ class Guess {
                     console.log("Долгая отрисовка окна победы")
                 }, 7 * 700)
             }
-
         }
     }
     // Содержит в себе именно данные, которые зависят от конретного чемпиона. Данная функция нужна для сокращения количества кода в функции renderWinWindow

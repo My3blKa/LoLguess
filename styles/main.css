@@ -426,7 +426,7 @@ dialog:not([open]) {
 @media (width <= 47.99875rem) {
   .header__inner {
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
   }
   .header__inner .header__logo {
@@ -435,6 +435,9 @@ dialog:not([open]) {
     text-align: center;
     align-self: center;
     justify-self: center;
+  }
+  .header__inner .header__setting-btn {
+    margin: 1.25rem;
   }
 }
 .header__logo {
@@ -464,22 +467,23 @@ dialog:not([open]) {
 }
 .header__lang-btn {
   padding: 0.25rem 0.75rem;
-  border: 0.0625rem solid var(--color-black);
-  background-color: var(--color-accent-grey);
+  color: var(--color-text);
+  border: 0.0625rem solid var(--color-text);
+  background-color: transparent;
 }
 .header__lang-btn:first-child {
-  border-radius: 1.25rem 0 0 1.25rem;
+  border-radius: 0.375rem 0 0 0.375rem;
 }
 .header__lang-btn:last-child {
-  border-radius: 0 1.25rem 1.25rem 0;
+  border-radius: 0 0.375rem 0.375rem 0;
 }
 .header__lang-btn.is-active {
-  background-color: var(--color-accent-secondary);
+  background-color: var(--color-text);
   color: var(--color-black);
 }
 .header__lang-btn-box {
   display: flex;
-  border-radius: 1.25rem;
+  border-radius: 0.375rem;
   overflow: hidden;
 }
 

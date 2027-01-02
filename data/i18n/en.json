@@ -46,6 +46,10 @@
       "quote": "Hint with a quote",
       "spell": "Hint with a spell",
       "splash": "Hint with a splash"
+    },
+    "attempts": {
+      "one": "attempt",
+      "other": "attempts"
     }
   },
   "guess": {

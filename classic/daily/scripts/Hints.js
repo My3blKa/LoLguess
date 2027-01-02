@@ -25,7 +25,7 @@ class Hints {
         isDisabled: 'is-disabled'
     }
 
-    constructor() {
+    constructor(translator) {
         this.hintsQuoteBtnElement = document.querySelector(this.selectors.hintsQuoteBtn);
         this.hintsSpellBtnElement = document.querySelector(this.selectors.hintsSpellBtn);
         this.hintsSplashBtnElement = document.querySelector(this.selectors.hintsSplashBtn);
@@ -50,6 +50,10 @@ class Hints {
         this.quoteNeedAttempts = 6;
         this.spellNeedAttempts = this.quoteNeedAttempts * 2;
         this.splashNeedAttempts = this.quoteNeedAttempts * 3;
+
+
+        this.translator = translator
+        this.translator.subscribe(() => this.updateHintsState())
 
         this.bindEvents()
     }
@@ -83,15 +87,9 @@ class Hints {
             tooltip.innerHTML = "";
         }
         else {
-            if (this.result >= 5) {
-                tooltip.innerHTML = `${this.result} попыток`;
-            }
-            if (this.result < 5) {
-                tooltip.innerHTML = `${this.result} попытки`;
-            }
-            if (this.result == 1) {
-                tooltip.innerHTML = `${this.result} попытка`;
-            }
+            const category = new Intl.PluralRules(this.translator.currentLang).select(this.result);
+            const word = this.translator.t(`hints.attempts.${category}`);
+            tooltip.innerHTML = `${this.result} ${word}`;
         }
     }
 
