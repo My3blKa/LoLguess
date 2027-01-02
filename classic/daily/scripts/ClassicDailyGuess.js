@@ -12,6 +12,8 @@ class ClassicDailyGuess extends ClassicGuess {
         });
 
         this.storage = new LocalStorage();
+        this.savedAnswers =
+            JSON.parse(localStorage.getItem(this.storageKeys.answers)) || [];
     }
 
     // Устанавливаем ID сегодняшнего героя. В кратце - берем единый часовой пояс, берем миллисекунды с 1970 года, высчитываем кол-во дней прошедших с 1970 года,

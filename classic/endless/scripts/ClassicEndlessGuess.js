@@ -12,6 +12,8 @@ class ClassicEndlessGuess extends ClassicGuess {
         });
 
         this.storage = new LocalStorage();
+        this.savedAnswers =
+            JSON.parse(localStorage.getItem(this.storageKeys.answers)) || [];
 
         this.selectors = {
             ...this.selectors,

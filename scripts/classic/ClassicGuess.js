@@ -177,9 +177,8 @@ class ClassicGuess extends GuessBase {
     async rerenderPage() {
         await this.getChampionsData();
         this.answersTbodyElement.innerHTML = "";
-        this.savedChamps = JSON.parse(
-            localStorage.getItem(this.storageKeys.answers),
-        );
+        this.savedChamps =
+            JSON.parse(localStorage.getItem(this.storageKeys.answers)) || [];
         this.renderSavedChamps(this.savedChamps);
         this.setupHints();
     }

@@ -751,7 +751,11 @@ dialog:not([open]) {
   transition: 0.2s;
 }
 .guess__dropdown-list::-webkit-scrollbar {
-  background-color: var(--color-primary-accent);
+  background-color: transparent;
+}
+.guess__dropdown-list::-webkit-scrollbar-thumb {
+  background-color: var(--color-text);
+  border-radius: 0.25rem;
 }
 .guess__dropdown-list.is-hidden {
   opacity: 0;
@@ -918,7 +922,7 @@ dialog:not([open]) {
   color: var(--color-text-85);
   animation: unlockHint 0.5s ease forwards;
 }
-.hints__btn__tooltip {
+.hints__btn-tooltip {
   color: var(--color-accent-grey);
 }
 .hints__quote-hint-box, .hints__spell-hint-box, .hints__splash-hint-box {
@@ -977,10 +981,13 @@ dialog:not([open]) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-x: auto;
   padding-bottom: 0.625rem;
   padding-inline: 0.9375rem;
   margin-inline: auto;
+  overflow-x: hidden;
+}
+.answers .container:has(.answers__tbody tr) {
+  overflow-x: auto;
 }
 @media (width <= 47.99875rem) {
   .answers .container {

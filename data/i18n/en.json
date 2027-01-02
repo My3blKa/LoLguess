@@ -55,7 +55,7 @@
   "guess": {
     "input-placeholder": "Input champion name",
     "not-found": "No champions found",
-    "surrender": "Surrend?"
+    "surrender": "Surrender?"
   },
   "answers": {
     "champion": "Champion",

@@ -36,9 +36,6 @@ class GuessBase {
         this.storageKeys = storageKeys;
         this.translator = translator;
 
-        // Основные переменные для всей страницы (индекс для перемещение фокусированного героя стрелками и подгрузка сохраненных ответов за сегодня чемпионов)
-        this.savedAnswers =
-            JSON.parse(localStorage.getItem(this.storageKeys.answers)) || [];
         this.Index = -1;
     }
     getRandomNumber = (min, max) => {
@@ -99,6 +96,7 @@ class GuessBase {
     // Функция выбора чемпиона из дропдауна при помощи стрелочек на клавиатуре
     navigationDirection = (direction) => {
         for (let i = 0; i < this.guessDropdownListElement.length; i++) {
+            if (!this.guessDropdowrListElement?.length) return;
             this.guessDropdownListElement[i].classList.remove(
                 this.stateClasses.isFocused,
             );
@@ -179,6 +177,7 @@ class GuessBase {
             const { results } = this.compareFields(id);
             this.renderRow(id, results, true);
             this.revealHeader();
+            this.surrenderShow();
         });
         this.renderWinWindow(
             JSON.parse(localStorage.getItem(this.storageKeys.guessed)),

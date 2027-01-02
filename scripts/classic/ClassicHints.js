@@ -195,6 +195,7 @@ class ClassicHints {
         splashImg.onload = () => {
             splashCnvs.width = splashImg.width;
             splashCnvs.height = splashImg.height;
+            this.hintsSplashBoxElement.innerHTML = "";
             this.hintsSplashBoxElement.appendChild(splashCnvs);
             splashCnvs.getContext("2d").drawImage(splashImg, 0, 0);
         };
