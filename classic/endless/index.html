@@ -34,7 +34,9 @@
             <div class="container">
                 <div class="finish__inner">
                     <h2 class="finish__title" data-i18n="finish.title">Nice one</h2>
-                    <div class="finish__this-champ" data-js-finish-champ>
+                    <div class="finish__this-champ">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${this.targetChampion.championId}.png"
+                            alt="Guessed champion" class="finish__champ-img" data-js-finish-champ></img>
                         <div class="finish__champ-text-box">
                             <span class="finish__champ-text-top" data-i18n="finish.champ-text">Вы угадали</span>
                             <h3 class="finish__champ-name h2" data-js-finish-champ-name></h3>

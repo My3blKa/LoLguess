@@ -19,7 +19,9 @@ class ClassicGuess extends GuessBase {
         );
 
         this.storageKeys = storageKeys;
-
+        this.translator.subscribe(() => {
+            this.rerenderPage();
+        });
         this.hints = new Hints(translator, this.storageKeys);
 
         this.championFieldsCheck = [
@@ -40,7 +42,9 @@ class ClassicGuess extends GuessBase {
         this.versionData = await this.versions.json();
         this.latestVersion = this.versionData[0];
 
-        this.champions = await fetch("../../data/champions_ru.json");
+        this.champions = await fetch(
+            `../../data/champions_${this.translator.currentLang}.json`,
+        );
         this.championsData = await this.champions.json();
         this.championsNamesArray = this.championsData
             .map((champ) => ({
@@ -48,7 +52,9 @@ class ClassicGuess extends GuessBase {
                 searchName: champ.championName,
                 id: champ.championId,
             }))
-            .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+            .sort((a, b) =>
+                a.name.localeCompare(b.name, this.translator.currentLang),
+            );
         this.championsNamesArray.map((champ) => {
             if (champ.searchName.includes(`'`))
                 champ.searchName = champ.searchName.replace(`'`, "");
@@ -80,23 +86,21 @@ class ClassicGuess extends GuessBase {
         this.targetChampionQuoteData = this.targetChampionsQuoteData[
             this.targetChampion.championId
         ].quotes.map((quote) => ({
-            audioRU: quote.audio_ru,
-            textRU: quote.text_ru,
+            text: quote["text_" + this.translator.currentLang],
         }));
 
         this.hints.setLocalStorageHints(
             this.storageKeys.quoteID,
-            this.getRandomNumber(0, this.targetChampionQuoteData.length - 1),
+            this.getRandomNumber(0, this.targetChampionQuoteData.length),
         );
         this.hints.setLocalStorageHints(
             this.storageKeys.spellID,
-            this.getRandomNumber(0, this.targetChampionSpellData.length - 1),
+            this.getRandomNumber(0, this.targetChampionSpellData.length),
         );
         this.hints.setLocalStorageHints(
             this.storageKeys.splashID,
-            this.getRandomNumber(0, this.targetChampionSplashData.length - 1),
+            this.getRandomNumber(0, this.targetChampionSplashData.length),
         );
-
         this.classicQuoteID = JSON.parse(
             localStorage.getItem(this.storageKeys.quoteID),
         );
@@ -170,13 +174,23 @@ class ClassicGuess extends GuessBase {
         });
     };
 
+    async rerenderPage() {
+        await this.getChampionsData();
+        this.answersTbodyElement.innerHTML = "";
+        this.savedChamps = JSON.parse(
+            localStorage.getItem(this.storageKeys.answers),
+        );
+        this.renderSavedChamps(this.savedChamps);
+        this.setupHints();
+    }
+
     revealHeader = () => {
         this.answersTheadElement.classList.remove(this.stateClasses.isHided);
     };
 
     setupHints = () => {
         this.hints.setHints(
-            this.targetChampionQuoteData[this.classicQuoteID].textRU,
+            this.targetChampionQuoteData[this.classicQuoteID].text,
             this.targetChampionSpellData[this.classicSpellID].id,
             this.targetChampion.championId +
                 "_" +

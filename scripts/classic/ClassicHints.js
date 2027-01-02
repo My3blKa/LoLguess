@@ -167,14 +167,18 @@ class ClassicHints {
         );
     };
     setLocalStorageHints = (hint, func) => {
-        localStorage.setItem(hint, func);
+        if (
+            localStorage.getItem(hint) === null ||
+            localStorage.getItem(hint) === ""
+        ) {
+            localStorage.setItem(hint, func);
+        }
     };
 
     // Установка подсказки цитаты
     setQuoteHint = (targetChampQuoteID) => {
-        //this.quoteAudioRu = this.targetChampionQuoteData[this.classicQuoteID].audioRU;
-        const quoteTextRu = targetChampQuoteID;
-        this.hintsQuoteElement.innerHTML = `" ${quoteTextRu} "`;
+        const quoteText = targetChampQuoteID;
+        this.hintsQuoteElement.innerHTML = `" ${quoteText} "`;
     };
     // Установка подсказки спелла
     setSpellHint = (targetChampSpellID, latestVersion) => {

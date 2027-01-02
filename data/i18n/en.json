@@ -4,9 +4,9 @@
     "item": {
       "title": {
         "classic": "Classic",
-        "quote": "Quote (в разработке)",
-        "spell": "Ability (В разработке)",
-        "splash": "Splash art (В разработке)"
+        "quote": "Quote (in development)",
+        "spell": "Ability (in development)",
+        "splash": "Splash art (in development)"
       },
       "description": {
         "classic": "The classic and well‑known game mode in LOL where you guess the champion based on their main characteristics.",
@@ -53,7 +53,9 @@
     }
   },
   "guess": {
-    "input-placeholder": "Input champion name"
+    "input-placeholder": "Input champion name",
+    "not-found": "No champions found",
+    "surrender": "Surrend?"
   },
   "answers": {
     "champion": "Champion",
@@ -70,6 +72,7 @@
     "champ-text": "You guessed",
     "next-champ": "Next champion in",
     "utc": "Time zone: UTC+0",
-    "button": "Next try?"
+    "button": "Next try?",
+    "attempts": "Attempts: "
   }
 }

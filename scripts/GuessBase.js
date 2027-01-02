@@ -34,6 +34,7 @@ class GuessBase {
         );
 
         this.storageKeys = storageKeys;
+        this.translator = translator;
 
         // Основные переменные для всей страницы (индекс для перемещение фокусированного героя стрелками и подгрузка сохраненных ответов за сегодня чемпионов)
         this.savedAnswers =
@@ -67,7 +68,7 @@ class GuessBase {
             .join("");
         if (this.championsNamesArrayFiltered.length === 0) {
             this.guessDropdownElement.innerHTML = `<li class="guess__dropdown-item-not-found">
-                            Чемпионы не найдены
+                            ${this.translator.t("guess.not-found")}
                         </li>`;
         } else if (this.value === "") {
             this.guessDropdownElement.innerHTML = "";
@@ -191,11 +192,7 @@ class GuessBase {
             localStorage.setItem(this.storageKeys.guessed, true);
             this.finishChampNameElement.innerHTML =
                 this.targetChampion.championName;
-            this.finishChampElement.insertAdjacentHTML(
-                "afterbegin",
-                `<img src="https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${this.targetChampion.championId}.png"
-                            alt="Guessed champion" class="finish__champ-img"></img>`,
-            );
+            this.finishChampElement.src = `https://ddragon.leagueoflegends.com/cdn/${this.latestVersion}/img/champion/${this.targetChampion.championId}.png`;
             if (isFast) {
                 setTimeout(() => {
                     this.showFinishScreen();
@@ -210,7 +207,7 @@ class GuessBase {
     // Содержит в себе именно данные, которые зависят от конретного чемпиона. Данная функция нужна для сокращения количества кода в функции renderWinWindow
     showFinishScreen = () => {
         this.finishAttemptsElement.innerHTML =
-            "Количество попыток: " + this.savedAnswers.length;
+            this.translator.t("finish.attempts") + this.savedAnswers.length;
         this.guessInputElement.classList.add(this.stateClasses.isHided);
         this.guessDropdownElement.classList.add(this.stateClasses.isHided);
         this.storage.checkModesBtns();

@@ -51,6 +51,9 @@ class LocalStorage {
         localStorage.setItem("classicEndlessGuessedChamps", JSON.stringify([]));
         localStorage.setItem("ifClassicEndlessGuessed", false);
         localStorage.setItem("classicEndlessChampion", "");
+        localStorage.setItem("classicEndlessQuoteID", "");
+        localStorage.setItem("classicEndlessSpellID", "");
+        localStorage.setItem("classicEndlessSplashID", "");
     };
 
     bindEvents() {
